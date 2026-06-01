@@ -1,0 +1,128 @@
+NAME "Corpus UD @LANGNAME@ @DESCR@"
+INFO "Corpus UD @LANGNAME@"
+
+MAINTAINER "radovan.garabik-coud@kassiopeia.juls.savba.sk" 
+LANGUAGE "@LANGNAME@"
+INFOHREF "https://www.juls.savba.sk/coud_en.html"
+#TAGSETDOC "https://korpus.sk/morfologicka-anotacia-textov-slovenskeho-narodneho-korpusu/"
+
+PATH /corpora/manatee/@CORPNAME@
+
+VERTICAL '|xzcat /corpora/verticals/coud/@CORPNAME@.ver.xz | /usr/local/bin/addsnums.py @CORPNAME@'
+
+WSATTR lemma
+
+ENCODING utf-8
+LOCALE en_US.UTF-8
+
+ATTRIBUTE word {
+    TYPE "FD_FGD"
+    MULTIVALUE yes
+    MULTISEP "|"
+}
+
+ATTRIBUTE lemma {
+    TYPE "FD_FGD"
+}
+
+ATTRIBUTE upos {
+    TYPE "FD_FGD"
+}
+
+ATTRIBUTE tag {
+    TYPE "FD_FGD"
+}
+
+ATTRIBUTE feats {
+    TYPE "FD_FGD"
+}
+
+ATTRIBUTE head {
+    TYPE "FD_FGD"
+}
+
+ATTRIBUTE deprel {
+    TYPE "FD_FGD"
+}
+
+ATTRIBUTE lc {
+    LABEL "word (lowercase)"
+    DYNAMIC utf8lowercase
+    DYNLIB internal
+    ARG1 "C"
+    FUNTYPE s
+    FROMATTR word
+    TYPE index
+    TRANSQUERY yes
+}
+
+MAXCONTEXT 3000
+MAXDETAIL 10240
+
+STRUCTURE doc {
+	TYPE "file64"
+
+	ATTRIBUTE crawl_id
+	ATTRIBUTE id
+	ATTRIBUTE url
+	ATTRIBUTE timestamp
+	ATTRIBUTE date
+	ATTRIBUTE year
+	ATTRIBUTE mimetype
+	ATTRIBUTE html_lang
+	ATTRIBUTE hplt_de
+
+	ATTRIBUTE wordcount
+
+        ATTRIBUTE tld {
+        #  LABEL "Top level domain"
+          DYNAMIC url2domain
+	  DYNLIB internal
+          ARG1 "1"
+          FUNTYPE i
+          FROMATTR url
+          DYNTYPE  freq
+        }
+
+        ATTRIBUTE website {
+          DYNAMIC url2domain
+	  DYNLIB internal
+          ARG1 "3"
+          FUNTYPE i
+          FROMATTR url
+          DYNTYPE  freq
+        }
+
+        ATTRIBUTE urldomain {
+          DYNAMIC url2domain
+	  DYNLIB internal
+          ARG1 "2"
+          FUNTYPE i
+          FROMATTR url
+          DYNTYPE  freq
+        }
+}
+
+SHORTREF "=doc.website"
+
+STRUCTURE p {
+#	ATTRIBUTE dup
+        TYPE "file64"
+}
+
+STRUCTURE s {
+        TYPE "file64"
+	ATTRIBUTE tree {
+           TYPE "UNIQUE"
+        }
+#	ATTRIBUTE shash {
+#           TYPE "UNIQUE"
+#        }
+}
+
+STRUCTURE g {
+    DISPLAYTAG 0
+    DISPLAYBEGIN "_EMPTY_"
+    TYPE "file64"
+}
+

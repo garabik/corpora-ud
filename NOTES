@@ -1,0 +1,24 @@
+
+udpipe 1 models:
+https://lindat.mff.cuni.cz/repository/xmlui/handle/11234/1-3131
+
+version 3.0 of hplt, ver. 4.0 has not the data ready yet
+
+python3 -m venv /bigdisk/garabik/udpipevenv
+pip3 install tensorflow[and-cuda]
+
+pip install transformers==4.49.0 
+pip install tensorflow==2.20
+pip install tf_keras
+
+
+python3 udpipe2_server.py 8001 --logfile udpipe2_server.log --threads=4 english english-ewt-ud-2.10-220711:en_ewt-ud-2.10-220711:eng:en models-2.17/en_all-ud-2.17-251125.model en_ewt https://ufal.mff.cuni.cz/udpipe/2/models#universal_dependencies_217_models
+
+
+cd /bigdisk/garabik/udpipe/udpipe
+python3 udpipe2_server.py 8001 --logfile udpipe2_server.log --threads=4 czech czech-ud-2.17-220711:ces:cs models-2.17/cs_all-ud-2.17-251125.model cs_pdtc https://ufal.mff.cuni.cz/udpipe/2/models#universal_dependencies_217_models
+
+echo Ja som. |  python3 udpipe2_client.py --tokenizer ''  --tagger '' --parser ''  --model bul --service http://localhost:8001|less
+
+compilecorp --no-align --recompile-corpus --lexicon-cache=7500000000 --no-ske ...
+
